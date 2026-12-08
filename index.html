@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#2b2a3d">
+<title>Memorial 341 – In loving memory of Nabila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="intro">
+  <div class="card glass">
+    <h1>Memorial 341</h1>
+    <p class="sub">A quiet garden, in loving memory of Nabila.</p>
+    <input id="name" maxlength="16" placeholder="Your name" autocomplete="off" spellcheck="false" aria-label="Your name">
+    <div id="swatches" aria-label="Choose a colour"></div>
+    <button id="enter" disabled>Loading the garden…</button>
+    <p class="fine">Others who are visiting will appear here with you.<br>Headphones recommended.</p>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div id="stats" class="glass"><span id="online">1</span> here now<i></i><span id="visits">0</span> visitors</div>
+  <div id="tools">
+    <button id="book" class="glass">Messages</button>
+    <button id="sound" class="glass">Sound on</button>
+  </div>
+  <div id="feed"></div>
+  <p id="hint"></p>
+  <div id="actions">
+    <button id="wave" class="glass">Wave</button>
+    <button id="leave" class="gold" hidden>Leave flowers</button>
+  </div>
+  <div id="stick" hidden><div id="knob"></div></div>
+  <div id="banner" class="glass" hidden></div>
+  <div id="card" class="glass" hidden></div>
+</div>
+
+<div id="fpanel" class="sheet" hidden>
+  <div class="glass inner">
+    <h2>Leave flowers for Nabila</h2>
+    <p class="sub">Choose up to three.</p>
+    <div id="fgrid"></div>
+    <textarea id="fmsg" maxlength="140" rows="3" placeholder="Write a few words, if you’d like."></textarea>
+    <div class="row"><span id="fcount">0 / 140</span><span><button id="fclose" class="ghost">Close</button><button id="fsend" class="gold" disabled>Place flowers</button></span></div>
+  </div>
+</div>
+
+<div id="bpanel" class="sheet" hidden>
+  <div class="glass inner">
+    <h2>Messages for Nabila</h2>
+    <div id="blist"></div>
+    <div class="row"><span></span><button id="bclose" class="ghost">Close</button></div>
+  </div>
+</div>
+
+<script>
+setTimeout(function () {
+  var b = document.getElementById('enter');
+  if (b && b.disabled) b.textContent = 'Your browser could not start the 3D garden';
+}, 9000);
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

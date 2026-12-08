@@ -1,0 +1,17 @@
+name = "memorial-341"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# "*" lets any site connect. After deploying you may lock it to your GitHub Pages
+# origin, e.g. "https://yourname.github.io" (no path, no trailing slash).
+ALLOWED_ORIGINS = "*"
+
+[[durable_objects.bindings]]
+name = "GARDEN"
+class_name = "Garden"
+
+# SQLite-backed Durable Objects are required for the Cloudflare free plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Garden"]
